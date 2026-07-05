@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Parental Consent | DPDP Act 2023</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 1: AGE DECLARATION                                      -->
+    <!-- ============================================================ -->
+    <div id="screen1" class="screen active">
+        <div class="container">
+            <div class="logo">
+                <span class="yt-icon">▶</span> YouTube
+            </div>
+            <div class="step-indicator">Step 1 of 5</div>
+            <h2>Welcome to YouTube</h2>
+            <p>To create a safe experience, please enter your date of birth</p>
+            <div class="input-group">
+                <label>Date of Birth</label>
+                <input type="date" id="dob" />
+            </div>
+            <button class="btn-primary" onclick="goToScreen(2)">Continue</button>
+            <p class="footnote">We'll use this to verify your age and create age-appropriate content</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 2: PARENT'S EMAIL                                      -->
+    <!-- ============================================================ -->
+    <div id="screen2" class="screen">
+        <div class="container">
+            <div class="logo small">
+                <span class="yt-icon">▶</span> YouTube
+            </div>
+            <div class="step-indicator">Step 2 of 5</div>
+            <h2>Parent or Guardian Consent Required</h2>
+            <p>As per India's <strong>DPDP Act, 2023</strong>, we need your parent's consent to create your account</p>
+            <div class="info-box">
+                <span>ℹ️</span>
+                <p>We'll verify your parent's identity and send a one-time password</p>
+            </div>
+            <div class="input-group">
+                <label>Parent's Email Address</label>
+                <input type="email" id="parentEmail" placeholder="parent@example.com" />
+            </div>
+            <button class="btn-primary" onclick="sendOTP()">Send OTP</button>
+            <p class="footnote">A 6-digit OTP will be sent to this email for verification</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 3: OTP VERIFICATION (SIMULATED)                        -->
+    <!-- ============================================================ -->
+    <div id="screen3" class="screen">
+        <div class="container">
+            <div class="logo small">
+                <span class="yt-icon">▶</span> YouTube
+            </div>
+            <div class="step-indicator">Step 3 of 5</div>
+            <h2>Verify Your Identity</h2>
+            <p>Enter the OTP sent to <span id="displayEmail">parent@example.com</span></p>
+
+            <!-- OTP Notification - Shows generated OTP -->
+            <div id="otpNotification" class="otp-notification" style="display:none;">
+                <span class="otp-notification-icon">📧</span>
+                <div>
+                    <strong>OTP Sent Successfully!</strong>
+                    <p>Your OTP is: <span id="generatedOtpDisplay" class="otp-code">------</span></p>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>OTP Code</label>
+                <input type="text" id="otp" placeholder="Enter 6-digit OTP" maxlength="6" />
+            </div>
+
+            <button class="btn-primary" onclick="verifyOTP()">Verify OTP</button>
+
+            <div class="demo-divider">
+                <span>━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+                <span class="demo-badge">DEMO MODE</span>
+                <span>━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+            </div>
+
+            <button class="btn-secondary" onclick="autoFillOTP()">🔓 Auto-Fill OTP</button>
+
+            <p class="footnote">Didn't receive? <a href="#" onclick="resendOTP()">Resend OTP</a></p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 4: CONSENT DASHBOARD                                   -->
+    <!-- ============================================================ -->
+    <div id="screen4" class="screen">
+        <div class="container">
+            <div class="logo small">
+                <span class="yt-icon">▶</span> YouTube
+            </div>
+            <div class="step-indicator">Step 4 of 5</div>
+            <h2>Manage Your Child's YouTube Experience</h2>
+            <p>Choose what data you're comfortable sharing. Your consent matters under the DPDP Act.</p>
+
+            <!-- Consent Card 1: Required -->
+            <div class="consent-card required">
+                <div class="consent-row">
+                    <div class="consent-info">
+                        <span class="badge required">Required</span>
+                        <h4>Core Service</h4>
+                        <p>Data needed to deliver videos — watch history, basic profile, device info</p>
+                    </div>
+                    <div class="consent-toggle">
+                        <span class="toggle active">ON</span>
+                    </div>
+                </div>
+                <div class="consent-reason">✓ Required to provide the YouTube service</div>
+            </div>
+
+            <!-- Consent Card 2: Optional -->
+            <div class="consent-card optional" onclick="toggleConsent(this)">
+                <div class="consent-row">
+                    <div class="consent-info">
+                        <span class="badge optional">Optional</span>
+                        <h4>Personalized Recommendations</h4>
+                        <p>Data used to suggest videos you might like based on viewing history</p>
+                    </div>
+                    <div class="consent-toggle">
+                        <span class="toggle active">ON</span>
+                    </div>
+                </div>
+                <div class="consent-reason">💡 Helps discover new content you'll enjoy</div>
+            </div>
+
+            <!-- Consent Card 3: Disabled by Law -->
+            <div class="consent-card disabled">
+                <div class="consent-row">
+                    <div class="consent-info">
+                        <span class="badge restricted">🚫 Restricted by Law</span>
+                        <h4>Personalized Advertising</h4>
+                        <p>Data used for targeted advertising</p>
+                    </div>
+                    <div class="consent-toggle">
+                        <span class="toggle inactive">OFF</span>
+                    </div>
+                </div>
+                <div class="consent-reason">🔒 <strong>Disabled for children</strong> as per Section 9 of DPDP Act, 2023</div>
+            </div>
+
+            <div class="consent-summary">
+                <p>You can change these settings anytime in the <strong>Family Hub Dashboard</strong></p>
+            </div>
+
+            <button class="btn-primary" onclick="goToScreen(5)">Agree & Create Account</button>
+            <p class="footnote">By continuing, you confirm you are the parent/guardian and have read our Privacy Policy</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCREEN 5: SUCCESS                                             -->
+    <!-- ============================================================ -->
+    <div id="screen5" class="screen">
+        <div class="container success">
+            <div class="checkmark">✓</div>
+            <h2>Account Created Successfully! 🎉</h2>
+            <p>Your child's YouTube account has been created with your consent in compliance with the <strong>DPDP Act, 2023</strong>.</p>
+
+            <div class="success-actions">
+                <div class="action-card">
+                    <span class="action-icon">⚙️</span>
+                    <span>View Consent Settings</span>
+                    <span class="action-sub">Manage data permissions</span>
+                </div>
+                <div class="action-card">
+                    <span class="action-icon">📥</span>
+                    <span>Download Data</span>
+                    <span class="action-sub">Request data export</span>
+                </div>
+                <div class="action-card">
+                    <span class="action-icon">🗑️</span>
+                    <span>Delete Data</span>
+                    <span class="action-sub">Right to erasure</span>
+                </div>
+            </div>
+
+            <div class="rights-summary">
+                <h4>Your Data Rights Under DPDP Act</h4>
+                <ul>
+                    <li>✓ Access your data anytime</li>
+                    <li>✓ Correct inaccurate information</li>
+                    <li>✓ Withdraw consent at any time</li>
+                    <li>✓ Request data deletion (Right to Erasure)</li>
+                </ul>
+            </div>
+
+            <button class="btn-primary success-btn" onclick="resetFlow()">Go to YouTube</button>
+            <p class="footnote">You can manage everything from the Family Dashboard</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PROGRESS BAR                                                  -->
+    <!-- ============================================================ -->
+    <div class="progress-bar">
+        <span id="step1" class="step active">1</span>
+        <span id="step2" class="step">2</span>
+        <span id="step3" class="step">3</span>
+        <span id="step4" class="step">4</span>
+        <span id="step5" class="step">5</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
